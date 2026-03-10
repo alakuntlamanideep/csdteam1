@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketAI Suite – AI-Powered Sales & Marketing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="wrapper">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="/" class="nav-brand">
+            <div class="brand-icon">📈</div>
+            <span class="brand-name">Market<span>AI</span> Suite</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/" class="active">🏠 Home</a></li>
+            <li><a href="#campaign">📣 Campaign</a></li>
+            <li><a href="#pitch">🎯 Pitch</a></li>
+            <li><a href="#lead">⭐ Lead Score</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-badge">
+        <span class="dot"></span>
+        Powered by Groq LLaMA 3.3 70B
+    </div>
+    <h1>AI-Powered Marketing Suite</h1>
+    <p>Generate high-performing campaigns, craft compelling pitches, and qualify leads with advanced AI technology — all in seconds.</p>
+    <div class="hero-actions">
+        <a href="#campaign" class="btn btn-primary btn-lg">🚀 Get Started</a>
+        <a href="#lead" class="btn btn-outline btn-lg">📊 Score a Lead</a>
+    </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-row">
+    <div class="stat-card">
+        <div class="stat-number">10×</div>
+        <div class="stat-label">Faster Campaign Creation</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">95%</div>
+        <div class="stat-label">Lead Scoring Accuracy</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">3×</div>
+        <div class="stat-label">Higher Conversion Rates</div>
+    </div>
+</div>
+
+<!-- FEATURE CARDS -->
+<section class="features-section">
+    <p class="section-title">Everything You Need to Sell Smarter</p>
+    <p class="section-sub">Three powerful AI tools, one unified platform</p>
+    <div class="features-grid">
+        <a href="#campaign" class="feature-card">
+            <div class="card-icon campaign">📣</div>
+            <h3>Campaign Generator</h3>
+            <p>Create data-driven marketing campaigns tailored to your specific audience and platform with AI-powered insights and content ideas.</p>
+            <div class="card-arrow">Generate Campaign →</div>
+        </a>
+        <a href="#pitch" class="feature-card">
+            <div class="card-icon pitch">🎯</div>
+            <h3>Sales Pitch Creator</h3>
+            <p>Craft compelling, personalized sales pitches that resonate with your target customers and drive conversions with persuasive messaging.</p>
+            <div class="card-arrow">Create Pitch →</div>
+        </a>
+        <a href="#lead" class="feature-card">
+            <div class="card-icon lead">⭐</div>
+            <h3>Lead Qualifier</h3>
+            <p>Identify and prioritize high-value leads using intelligent scoring to maximize your sales efficiency and focus on what matters.</p>
+            <div class="card-arrow">Score Lead →</div>
+        </a>
+    </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="platforms-section">
+    <p class="section-title">Supported Platforms</p>
+    <div class="platforms-grid">
+        <div class="platform-chip">💼 LinkedIn</div>
+        <div class="platform-chip">📘 Facebook</div>
+        <div class="platform-chip">📸 Instagram</div>
+        <div class="platform-chip">🐦 Twitter/X</div>
+        <div class="platform-chip">▶️ YouTube</div>
+        <div class="platform-chip">✉️ Email</div>
+        <div class="platform-chip">🎵 TikTok</div>
+        <div class="platform-chip">💬 WhatsApp</div>
+    </div>
+</section>
+
+<!-- ============ CAMPAIGN SECTION ============ -->
+<div id="campaign"></div>
+<div class="page-header">
+    <h1>📣 Campaign Generator</h1>
+    <p>Create data-driven marketing campaigns tailored to your audience</p>
+</div>
+
+<div class="form-section">
+    <div class="form-card">
+        <div class="form-group">
+            <label class="form-label">Product Name</label>
+            <input type="text" id="campaignProduct" class="form-input" placeholder="e.g., AI Analytics Platform, Dairy Milk Silk">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Target Audience</label>
+            <textarea id="campaignAudience" class="form-textarea" placeholder="e.g., Marketing managers at mid-size e-commerce companies, budget-conscious"></textarea>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Marketing Platform</label>
+            <input type="text" id="campaignPlatform" class="form-input" placeholder="e.g., LinkedIn, Instagram, Twitter, Email">
+        </div>
+        <div class="form-actions">
+            <button class="btn btn-primary" onclick="generateCampaign()">📣 Generate Campaign</button>
+            <button class="btn btn-ghost" onclick="clearForm('campaign')">✕ Clear</button>
+        </div>
+    </div>
+</div>
+
+<div class="result-section">
+    <div class="result-card" id="campaignResult">
+        <div class="result-header">
+            <span class="result-title">📋 Your Campaign Strategy</span>
+            <button class="btn btn-ghost btn-sm" onclick="copyResult('campaignOutput')">📋 Copy</button>
+        </div>
+        <div class="loading-overlay" id="campaignLoading">
+            <div class="loader"></div>
+            <p class="loading-text">Generating your campaign strategy...</p>
+        </div>
+        <div class="result-content" id="campaignOutput"></div>
+    </div>
+</div>
+
+<!-- ============ PITCH SECTION ============ -->
+<div id="pitch"></div>
+<div class="page-header">
+    <h1>🎯 Sales Pitch Creator</h1>
+    <p>Craft compelling, personalized sales pitches for your target customers</p>
+</div>
+
+<div class="form-section">
+    <div class="form-card">
+        <div class="form-group">
+            <label class="form-label">Product / Solution Name</label>
+            <input type="text" id="pitchProduct" class="form-input" placeholder="e.g., Cloud-based inventory management system">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Customer Persona</label>
+            <textarea id="pitchCustomer" class="form-textarea" placeholder="e.g., CTO at Fortune 500, Operations Director scaling 500 stores, IT Director at enterprise company"></textarea>
+        </div>
+        <div class="form-actions">
+            <button class="btn btn-primary" onclick="generatePitch()">🎯 Generate Pitch</button>
+            <button class="btn btn-ghost" onclick="clearForm('pitch')">✕ Clear</button>
+        </div>
+    </div>
+</div>
+
+<div class="result-section">
+    <div class="result-card" id="pitchResult">
+        <div class="result-header">
+            <span class="result-title">💼 Your Sales Pitch</span>
+            <button class="btn btn-ghost btn-sm" onclick="copyResult('pitchOutput')">📋 Copy</button>
+        </div>
+        <div class="loading-overlay" id="pitchLoading">
+            <div class="loader"></div>
+            <p class="loading-text">Crafting your personalized pitch...</p>
+        </div>
+        <div class="result-content" id="pitchOutput"></div>
+    </div>
+</div>
+
+<!-- ============ LEAD SCORING SECTION ============ -->
+<div id="lead"></div>
+<div class="page-header">
+    <h1>⭐ Lead Qualifier</h1>
+    <p>Identify and prioritize high-value leads with AI-powered scoring</p>
+</div>
+
+<div class="form-section">
+    <div class="form-card">
+        <div class="form-group">
+            <label class="form-label">Lead Name</label>
+            <input type="text" id="leadName" class="form-input" placeholder="e.g., Sarah Johnson, Rajesh Kumar">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Budget Quality</label>
+            <input type="text" id="leadBudget" class="form-input" placeholder="e.g., $150,000 annual software budget, can approve deals up to $50,000">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Business Need</label>
+            <textarea id="leadNeed" class="form-textarea" placeholder="e.g., Improving customer retention by 20%, reducing churn"></textarea>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Urgency Level</label>
+            <select id="leadUrgency" class="form-select">
+                <option value="" disabled selected>Select urgency level</option>
+                <option value="Immediate – needs solution this week">🔴 Immediate – needs solution this week</option>
+                <option value="High – Board-requested deadline end of quarter">🟠 High – Board-requested deadline end of quarter</option>
+                <option value="Medium – planning to implement within 3-6 months">🟡 Medium – planning within 3–6 months</option>
+                <option value="Low – exploring options, no fixed timeline">🟢 Low – exploring options, no fixed timeline</option>
+            </select>
+        </div>
+        <div class="form-actions">
+            <button class="btn btn-primary" onclick="scoreLead()">⭐ Score Lead</button>
+            <button class="btn btn-ghost" onclick="clearForm('lead')">✕ Clear</button>
+        </div>
+    </div>
+</div>
+
+<div class="result-section">
+    <div class="result-card" id="leadResult">
+        <div class="result-header">
+            <span class="result-title">📊 Lead Qualification Analysis</span>
+            <button class="btn btn-ghost btn-sm" onclick="copyResult('leadOutput')">📋 Copy</button>
+        </div>
+        <div class="loading-overlay" id="leadLoading">
+            <div class="loader"></div>
+            <p class="loading-text">Analyzing lead qualification...</p>
+        </div>
+        <div class="result-content" id="leadOutput"></div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2025 <a href="#">MarketAI Suite</a> · Built with Groq LLaMA 3.3 70B · A SmartBridge × SkillWallet Project</p>
+</footer>
+
+</div><!-- /wrapper -->
+
+<!-- COPY TOAST -->
+<div class="toast" id="toast">✅ Copied to clipboard!</div>
+
+<script>
+    // ===== CAMPAIGN =====
+    async function generateCampaign() {
+        const product = document.getElementById('campaignProduct').value.trim();
+        const audience = document.getElementById('campaignAudience').value.trim();
+        const platform = document.getElementById('campaignPlatform').value.trim();
+
+        if (!product || !audience || !platform) {
+            alert('Please fill in all campaign fields.');
+            return;
+        }
+
+        const resultCard = document.getElementById('campaignResult');
+        const loading = document.getElementById('campaignLoading');
+        const output = document.getElementById('campaignOutput');
+
+        resultCard.classList.add('show');
+        loading.classList.add('active');
+        output.textContent = '';
+
+        try {
+            const formData = new FormData();
+            formData.append('product', product);
+            formData.append('audience', audience);
+            formData.append('platform', platform);
+
+            const response = await fetch('/generate_campaign', { method: 'POST', body: formData });
+            const data = await response.json();
+            output.textContent = data.result || 'No result returned.';
+        } catch (err) {
+            output.innerHTML = '<span style="color:#fca5a5;">⚠️ Error generating campaign. Please try again.</span>';
+        } finally {
+            loading.classList.remove('active');
+        }
+    }
+
+    // ===== PITCH =====
+    async function generatePitch() {
+        const product = document.getElementById('pitchProduct').value.trim();
+        const customer = document.getElementById('pitchCustomer').value.trim();
+
+        if (!product || !customer) {
+            alert('Please fill in all pitch fields.');
+            return;
+        }
+
+        const resultCard = document.getElementById('pitchResult');
+        const loading = document.getElementById('pitchLoading');
+        const output = document.getElementById('pitchOutput');
+
+        resultCard.classList.add('show');
+        loading.classList.add('active');
+        output.textContent = '';
+
+        try {
+            const formData = new FormData();
+            formData.append('product', product);
+            formData.append('customer', customer);
+
+            const response = await fetch('/generate_pitch', { method: 'POST', body: formData });
+            const data = await response.json();
+            output.textContent = data.result || 'No result returned.';
+        } catch (err) {
+            output.innerHTML = '<span style="color:#fca5a5;">⚠️ Error generating pitch. Please try again.</span>';
+        } finally {
+            loading.classList.remove('active');
+        }
+    }
+
+    // ===== LEAD SCORE =====
+    async function scoreLead() {
+        const name = document.getElementById('leadName').value.trim();
+        const budget = document.getElementById('leadBudget').value.trim();
+        const need = document.getElementById('leadNeed').value.trim();
+        const urgency = document.getElementById('leadUrgency').value;
+
+        if (!name || !budget || !need || !urgency) {
+            alert('Please fill in all lead scoring fields.');
+            return;
+        }
+
+        const resultCard = document.getElementById('leadResult');
+        const loading = document.getElementById('leadLoading');
+        const output = document.getElementById('leadOutput');
+
+        resultCard.classList.add('show');
+        loading.classList.add('active');
+        output.textContent = '';
+
+        try {
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('budget', budget);
+            formData.append('need', need);
+            formData.append('urgency', urgency);
+
+            const response = await fetch('/lead_score', { method: 'POST', body: formData });
+            const data = await response.json();
+            output.textContent = data.result || 'No result returned.';
+        } catch (err) {
+            output.innerHTML = '<span style="color:#fca5a5;">⚠️ Error scoring lead. Please try again.</span>';
+        } finally {
+            loading.classList.remove('active');
+        }
+    }
+
+    // ===== CLEAR FORMS =====
+    function clearForm(type) {
+        if (type === 'campaign') {
+            document.getElementById('campaignProduct').value = '';
+            document.getElementById('campaignAudience').value = '';
+            document.getElementById('campaignPlatform').value = '';
+            document.getElementById('campaignResult').classList.remove('show');
+        } else if (type === 'pitch') {
+            document.getElementById('pitchProduct').value = '';
+            document.getElementById('pitchCustomer').value = '';
+            document.getElementById('pitchResult').classList.remove('show');
+        } else if (type === 'lead') {
+            document.getElementById('leadName').value = '';
+            document.getElementById('leadBudget').value = '';
+            document.getElementById('leadNeed').value = '';
+            document.getElementById('leadUrgency').selectedIndex = 0;
+            document.getElementById('leadResult').classList.remove('show');
+        }
+    }
+
+    // ===== COPY =====
+    function copyResult(id) {
+        const text = document.getElementById(id).textContent;
+        navigator.clipboard.writeText(text).then(() => {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        });
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
